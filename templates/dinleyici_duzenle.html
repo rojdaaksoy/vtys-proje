@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block icerik %}
+<!-- d = (kullaniciId, eposta, ad, soyad, dogumTarihi, ulke) -->
+<div class="kart giris-kart">
+    <h2>Dinleyici Düzenle</h2>
+    <p class="serif">{{ d[2] }} {{ d[3] }} · No: {{ d[0] }}</p>
+
+    <form method="post">
+        <div class="iki-sutun">
+            <div>
+                <label>Ad</label>
+                <input type="text" name="ad" value="{{ d[2] }}" required>
+            </div>
+            <div>
+                <label>Soyad</label>
+                <input type="text" name="soyad" value="{{ d[3] }}" required>
+            </div>
+        </div>
+
+        <label>E-posta</label>
+        <input type="text" name="eposta" value="{{ d[1] }}" required>
+
+        <div class="iki-sutun">
+            <div>
+                <label>Doğum tarihi</label>
+                <input type="date" name="dogumTarihi" value="{{ d[4] or '' }}">
+            </div>
+            <div>
+                <label>Ülke</label>
+                <input type="text" name="ulke" value="{{ d[5] or '' }}">
+            </div>
+        </div>
+
+        <button type="submit" class="dugme dugme-kiremit tam">Kaydet</button>
+    </form>
+    <p class="kucuk-yazi"><a href="/yonetim">← Yönetime dön</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_parcalar.html" import parca_basligi, sarki_satiri with context %}
+
+{% block icerik %}
+<!-- s = (no, sahneAdi, biyografi, dogrulanmis, takipciSayisi, toplamDinlenme) -->
+<section class="sanatci-afis renk1">
+    <div class="buyuk-avatar">{{ s[1][:2] }}</div>
+    <div>
+        <span class="rozet">
+            {% if s[3] %}✓ Doğrulanmış Sanatçı{% else %}Sanatçı{% endif %}
+        </span>
+        <h1>{{ s[1] }}</h1>
+        <p class="serif">{{ s[2] or "" }}</p>
+
+        <div class="sanatci-sayilar">
+            <span><b>{{ s[4] | nokta }}</b>takipçi</span>
+            <span><b>{{ s[5] | nokta }}</b>toplam dinlenme</span>
+            <span><b>{{ sarkilar | length }}</b>şarkı</span>
+        </div>
+
+        <form method="post" action="/takip/{{ s[0] }}">
+            {% if s[0] in takip_edilenler %}
+                <button class="dugme">✓ Takip ediliyor</button>
+            {% else %}
+                <button class="dugme dugme-hardal">+ Takip et</button>
+            {% endif %}
+        </form>
+    </div>
+</section>
+
+<div class="cipler">
+    {% for a in albumler %}
+    <span class="cip">💿 {{ a[0] }} · {{ a[1] }}</span>
+    {% endfor %}
+</div>
+
+<div class="parcalar">
+    {{ parca_basligi() }}
+    {% for sarki in sarkilar %}
+        {{ sarki_satiri(sarki, loop.index) }}
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% from "_parcalar.html" import parca_basligi, sarki_satiri with context %}
+
+{% block icerik %}
+
+<!-- ========== VİTRİN ========== -->
+<section class="vitrin">
+
+    <!-- Sol: başlık ve arama -->
+    <div>
+        <span class="rozet">✦ {{ ay }} · Haftanın Seçkisi</span>
+        <h1>Bugün ne <span>dinliyoruz?</span></h1>
+        <p class="serif">Şarkını bul, listene ekle, kendi plağını oluştur.</p>
+
+        <form action="/sarkilar" method="get" class="arama-kutusu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+            </svg>
+            <input type="text" name="aranan" placeholder='Şarkı adı yaz... örn. "gece"'>
+            <button type="submit" class="dugme dugme-kiremit">ARA ›</button>
+        </form>
+    </div>
+
+    <!-- Sağ: en çok dinlenen şarkının plağı -->
+    {% if populer %}
+    <div class="plak-alani">
+        <div class="kapak">
+            <div class="gunes"></div>
+            <div class="kapak-yazi">
+                <p class="anton">{{ populer[1] }}</p>
+                <span class="serif">{{ populer[2] }} · {{ populer[3] }}</span>
+            </div>
+        </div>
+
+        <div class="plak">
+            <div class="etiket">
+                <b>A TARAFI</b>
+                <span class="delik"></span>
+                <p class="serif">{{ populer[0] }} · {{ populer[4] | sure }}</p>
+            </div>
+        </div>
+
+        <div class="cikartma">
+            <p class="anton">{{ populer[5] | nokta }}</p>
+            <small>DİNLENME</small>
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+<!-- ========== KASETLER ========== -->
+<div class="bolum-baslik">
+    {% if session.kullaniciId %}
+        <h2>Çalma Listelerin</h2>
+        <span class="serif">— kasetler hazır</span>
+        <a href="/listelerim" class="tumu">Tümünü gör ›</a>
+    {% else %}
+        <h2>Öne Çıkan Listeler</h2>
+        <span class="serif">— dinleyicilerin seçtikleri</span>
+    {% endif %}
+</div>
+
+<div class="kasetler">
+    {% for l in listeler %}
+    <a href="/liste/{{ l[0] }}" class="kaset renk{{ loop.index0 % 4 }}">
+        <span class="oynat">▶</span>
+        <div class="kaset-pencere">
+            <span class="makara"></span>
+            <span class="bant"></span>
+            <span class="makara"></span>
+        </div>
+        <div class="kaset-etiket">
+            <span class="anton">{{ l[1] }}</span>
+            <small>{{ l[2] }} şarkı · {{ (l[3] / 60) | round | int }} dk</small>
+        </div>
+    </a>
+    {% endfor %}
+
+    <a href="{% if session.kullaniciId %}/listelerim{% else %}/kayit{% endif %}" class="yeni-kaset">
+        <span class="arti">+</span>
+        YENİ LİSTE
+    </a>
+</div>
+
+<!-- ========== EN ÇOK DİNLENENLER ========== -->
+<div class="bolum-baslik">
+    <h2>En Çok Dinlenenler</h2>
+    <span class="serif">— listelerin zirvesi</span>
+    <a href="/sarkilar" class="tumu">Tüm şarkılar ›</a>
+</div>
+
+<div class="parcalar">
+    {{ parca_basligi() }}
+    {% for s in en_cok %}
+        {{ sarki_satiri(s, loop.index) }}
+    {% endfor %}
+</div>
+
+{% endblock %}
+
+
+<!-- ========== KAYAN ŞERİT ========== -->
+{% block alt %}
+{% set seritler = [
+    (sayilar[0], "Dinleyici"), (sayilar[1], "Sanatçı"), (sayilar[2], "Şarkı"),
+    (sayilar[3], "Dinlenme"), (sayilar[4], "Çalma Listesi"), (sayilar[5], "Abonelik Paketi")
+] %}
+<div class="serit">
+    <div class="serit-ic">
+        {% for tekrar in range(2) %}
+            {% for sayi, yazi in seritler %}
+                <span>{{ sayi | nokta }} {{ yazi }}</span><span class="yildiz">★</span>
+            {% endfor %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

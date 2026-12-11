@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_parcalar.html" import parca_basligi, sarki_satiri with context %}
+
+{% block icerik %}
+<div class="sayfa-baslik">
+    <h1>Şarkılar</h1>
+    <p class="serif">Dinle, beğen, listene ekle.</p>
+</div>
+
+<form method="get" class="arama-kutusu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+    </svg>
+    <input type="text" name="aranan" value="{{ aranan }}" placeholder="Şarkı adı yaz...">
+    <button type="submit" class="dugme dugme-kiremit">ARA ›</button>
+</form>
+
+{% if aranan %}
+<p class="serif">"{{ aranan }}" için {{ sarkilar | length }} sonuç bulundu.</p>
+{% endif %}
+
+{% if sarkilar %}
+<div class="parcalar">
+    {{ parca_basligi() }}
+    {% for s in sarkilar %}
+        {{ sarki_satiri(s, loop.index) }}
+    {% endfor %}
+</div>
+{% else %}
+<div class="bos-durum">
+    <h3>Sonuç bulunamadı</h3>
+    <p class="serif">Başka bir kelimeyle aramayı dene.</p>
+</div>
+{% endif %}
+
+{% if not session.kullaniciId %}
+<p class="kucuk-yazi">Şarkı dinlemek ve beğenmek için <a href="/giris">giriş yap</a>.</p>
+{% endif %}
+{% endblock %}

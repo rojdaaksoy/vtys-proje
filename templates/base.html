@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>MüzikDB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- ========== ÜST MENÜ ========== -->
+    <header class="ust-menu">
+        <a href="/" class="logo"><span class="plak-ikon"></span> MÜZİKDB</a>
+
+        <nav class="menu">
+            <a href="/" class="{% if request.path == '/' %}aktif{% endif %}">Keşfet</a>
+            <a href="/sarkilar" class="{% if request.path == '/sarkilar' %}aktif{% endif %}">Şarkılar</a>
+            <a href="/sanatcilar" class="{% if request.path.startswith('/sanatci') %}aktif{% endif %}">Sanatçılar</a>
+            <a href="/listelerim" class="{% if request.path.startswith('/liste') %}aktif{% endif %}">Listelerim</a>
+            <a href="/abonelik" class="{% if request.path == '/abonelik' %}aktif{% endif %}">Abonelik</a>
+            <a href="/yonetim" class="{% if request.path.startswith('/yonetim') %}aktif{% endif %}">Yönetim</a>
+        </nav>
+
+        <div class="hesap">
+            {% if session.kullaniciId %}
+                <a href="/profil" class="kullanici">
+                    <span class="serif">Merhaba,</span> <b>{{ session.ad }}</b>
+                    <span class="avatar">{{ session.basHarfler }}</span>
+                </a>
+                <a href="/cikis" class="dugme dugme-kucuk">Çıkış</a>
+            {% else %}
+                <a href="/giris" class="dugme dugme-kucuk">Giriş Yap</a>
+                <a href="/kayit" class="dugme dugme-kucuk dugme-kiremit">Kayıt Ol</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- ========== BİLDİRİM MESAJLARI ========== -->
+    {% with mesajlar = get_flashed_messages(with_categories=true) %}
+        {% if mesajlar %}
+        <div class="mesajlar">
+            {% for tur, metin in mesajlar %}
+            <div class="mesaj {{ tur }}">{{ metin }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- ========== SAYFA İÇERİĞİ ========== -->
+    <main class="sayfa">
+        {% block icerik %}{% endblock %}
+    </main>
+
+    {% block alt %}{% endblock %}
+
+    <!-- ========== ÇALAN ŞARKI ÇUBUĞU ========== -->
+    {% if session.calan %}
+    <div class="calan" id="calan">
+        <button class="kapat-dugme" id="oynat" onclick="durdurBaslat()" title="Durdur">⏸</button>
+        <span class="donen-plak"></span>
+        <div class="calan-bilgi">
+            <b>{{ session.calan[0] }}</b>
+            <span>{{ session.calan[1] }}</span>
+        </div>
+        <div class="ilerleme"><div></div></div>
+        <span>{{ session.calan[2] }}</span>
+        <form action="/kapat" method="post">
+            <button class="kapat-dugme" title="Kapat">✕</button>
+        </form>
+    </div>
+
+    <script>
+        function durdurBaslat() {
+            var cubuk = document.getElementById("calan");
+            var dugme = document.getElementById("oynat");
+            cubuk.classList.toggle("durdu");
+            dugme.textContent = cubuk.classList.contains("durdu") ? "▶" : "⏸";
+        }
+    </script>
+    {% endif %}
+
+</body>
+</html>

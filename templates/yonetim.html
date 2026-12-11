@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block icerik %}
+<div class="sayfa-baslik">
+    <h1>Yönetim</h1>
+    <p class="serif">Şarkı ekle, dinleyicileri düzenle.</p>
+</div>
+
+<div class="iki-panel">
+    <div class="kart">
+        <h3>Yeni Şarkı</h3>
+        <form method="post">
+            <label>Şarkı adı</label>
+            <input type="text" name="sarkiAdi" required>
+
+            <div class="iki-sutun">
+                <div>
+                    <label>Süre (saniye)</label>
+                    <input type="number" name="sure" required>
+                </div>
+                <div>
+                    <label>Tür</label>
+                    <select name="turId">
+                        {% for t in turler %}<option value="{{ t[0] }}">{{ t[1] }}</option>{% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <label>Albüm</label>
+            <select name="albumId">
+                {% for a in albumler %}<option value="{{ a[0] }}">{{ a[1] }} ({{ a[2] }})</option>{% endfor %}
+            </select>
+
+            <button type="submit" class="dugme dugme-kiremit tam">Şarkıyı Ekle</button>
+        </form>
+    </div>
+
+    <div>
+        <h3>Dinleyiciler</h3>
+        <table class="tablo">
+            <tr><th>No</th><th>Ad Soyad</th><th>E-posta</th><th></th></tr>
+            {% for d in dinleyiciler %}
+            <tr>
+                <td>{{ d[0] }}</td>
+                <td><b>{{ d[2] }} {{ d[3] }}</b><br><small class="soluk">{{ d[4] or "" }}</small></td>
+                <td>{{ d[1] }}</td>
+                <td>
+                    <div class="islemler">
+                        <a href="/yonetim/dinleyici/{{ d[0] }}" class="dugme dugme-kucuk dugme-hardal">Düzenle</a>
+                        <form method="post" action="/yonetim/dinleyici/{{ d[0] }}/sil"
+                              onsubmit="return confirm('Bu dinleyici silinsin mi?');">
+                            <button class="dugme dugme-kucuk dugme-siyah">Sil</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

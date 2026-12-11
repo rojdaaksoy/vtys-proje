@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block icerik %}
+<div class="kart giris-kart">
+    <h2>Giriş Yap</h2>
+    <p class="serif">Listelerin seni bekliyor.</p>
+
+    <form method="post">
+        <label>E-posta</label>
+        <input type="text" name="eposta" required>
+
+        <label>Şifre</label>
+        <input type="password" name="sifre" required>
+
+        <button type="submit" class="dugme dugme-kiremit tam">Giriş Yap</button>
+    </form>
+
+    <p class="kucuk-yazi">Hesabın yok mu? <a href="/kayit">Kayıt ol</a></p>
+</div>
+{% endblock %}

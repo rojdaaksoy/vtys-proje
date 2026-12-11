@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "_parcalar.html" import parca_basligi, sarki_satiri with context %}
+
+{% block icerik %}
+<!-- l = (listeId, listeAdi, herkeseAcik, dinleyiciId, ad, soyad) -->
+<section class="liste-afis">
+    <div class="kaset renk{{ l[0] % 4 }}">
+        <div class="kaset-pencere">
+            <span class="makara"></span>
+            <span class="bant"></span>
+            <span class="makara"></span>
+        </div>
+        <div class="kaset-etiket">
+            <span class="anton">{{ l[1] }}</span>
+            <small>{{ l[4] }} {{ l[5] }}</small>
+        </div>
+    </div>
+
+    <div>
+        <span class="rozet">{% if l[2] %}Herkese açık liste{% else %}🔒 Gizli liste{% endif %}</span>
+        <h1>{{ l[1] }}</h1>
+        <p class="serif">{{ l[4] }} {{ l[5] }} · {{ sarkilar | length }} şarkı · {{ (toplam / 60) | round | int }} dk</p>
+
+        {% if sahibi_mi %}
+        <div class="islemler">
+            <form method="post" action="/liste/{{ l[0] }}/sil" onsubmit="return confirm('Bu liste silinsin mi?');">
+                <button class="dugme dugme-kucuk dugme-siyah">Listeyi sil</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% if sahibi_mi %}
+<form method="post" action="/listeye-ekle" class="liste-ekle">
+    <input type="hidden" name="listeId" value="{{ l[0] }}">
+    <select name="sarkiId">
+        {% for s in tum_sarkilar %}
+        <option value="{{ s[0] }}">{{ s[1] }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="dugme dugme-kiremit">+ Ekle</button>
+</form>
+{% endif %}
+
+{% if sarkilar %}
+<div class="parcalar">
+    {{ parca_basligi() }}
+    {% for s in sarkilar %}
+        {% if sahibi_mi %}
+            {{ sarki_satiri(s, loop.index, "/liste/" ~ l[0] ~ "/cikar/" ~ s[0]) }}
+        {% else %}
+            {{ sarki_satiri(s, loop.index) }}
+        {% endif %}
+    {% endfor %}
+</div>
+{% else %}
+<div class="bos-durum">
+    <h3>Bu kaset boş</h3>
+    <p class="serif">Yukarıdan şarkı ekleyerek başla.</p>
+</div>
+{% endif %}
+{% endblock %}

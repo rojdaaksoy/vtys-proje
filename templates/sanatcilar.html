@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block icerik %}
+<div class="sayfa-baslik">
+    <h1>Sanatçılar</h1>
+    <p class="serif">En çok dinlenenden aza doğru.</p>
+</div>
+
+<div class="sanatci-kartlari">
+    {% for s in sanatcilar %}
+    <div class="sanatci-kart">
+        <a href="/sanatci/{{ s[0] }}">
+            <div class="buyuk-avatar renk{{ loop.index0 % 3 }}">{{ s[1][:2] }}</div>
+            <h3>{{ s[1] }}{% if s[2] %}<span class="dogrulanmis" title="Doğrulanmış">✓</span>{% endif %}</h3>
+        </a>
+
+        <div class="sanatci-sayilar">
+            <span><b>{{ s[3] | nokta }}</b>takipçi</span>
+            <span><b>{{ s[4] | nokta }}</b>dinlenme</span>
+        </div>
+
+        <form method="post" action="/takip/{{ s[0] }}">
+            {% if s[0] in takip_edilenler %}
+                <button class="dugme dugme-kucuk">✓ Takip ediliyor</button>
+            {% else %}
+                <button class="dugme dugme-kucuk dugme-kiremit">+ Takip et</button>
+            {% endif %}
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

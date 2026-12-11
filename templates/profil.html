@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "_parcalar.html" import parca_basligi, sarki_satiri with context %}
+
+{% block icerik %}
+<!-- b = (eposta, ad, soyad, dogumTarihi, ulke, kayitTarihi)
+     ist = (dinleme, begeni, takip, liste) -->
+<div class="sayfa-baslik">
+    <h1>Profilim</h1>
+</div>
+
+<div class="iki-panel">
+    <div class="kart">
+        <h3>Bilgilerim</h3>
+        <form method="post">
+            <div class="iki-sutun">
+                <div>
+                    <label>Ad</label>
+                    <input type="text" name="ad" value="{{ b[1] }}" required>
+                </div>
+                <div>
+                    <label>Soyad</label>
+                    <input type="text" name="soyad" value="{{ b[2] }}" required>
+                </div>
+            </div>
+
+            <label>E-posta</label>
+            <input type="text" name="eposta" value="{{ b[0] }}" required>
+
+            <div class="iki-sutun">
+                <div>
+                    <label>Doğum tarihi</label>
+                    <input type="date" name="dogumTarihi" value="{{ b[3] or '' }}">
+                </div>
+                <div>
+                    <label>Ülke</label>
+                    <input type="text" name="ulke" value="{{ b[4] or '' }}">
+                </div>
+            </div>
+
+            <button type="submit" class="dugme dugme-kiremit tam">Kaydet</button>
+        </form>
+
+        <div class="tehlike">
+            <h3>Hesabı sil</h3>
+            <p>Listelerin, aboneliklerin ve dinleme geçmişin de silinir.</p>
+            <form method="post" action="/hesap-sil" onsubmit="return confirm('Hesabın kalıcı olarak silinsin mi?');">
+                <button class="dugme dugme-siyah">Hesabımı sil</button>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <div class="sayac-kutulari">
+            <div class="sayac renk0"><b>{{ ist[0] }}</b><span>Dinleme</span></div>
+            <div class="sayac renk2" style="color: var(--kagit);"><b>{{ ist[1] }}</b><span>Beğeni</span></div>
+            <div class="sayac renk1" style="color: var(--kagit);"><b>{{ ist[2] }}</b><span>Takip</span></div>
+            <div class="sayac renk3"><b>{{ ist[3] }}</b><span>Liste</span></div>
+        </div>
+
+        <h3>Son dinlediklerin</h3>
+        {% if son_dinlenen %}
+        <div class="parcalar">
+            {% for s in son_dinlenen %}
+                {{ sarki_satiri(s, loop.index) }}
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="bos-durum"><p class="serif">Henüz bir şey dinlemedin.</p></div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

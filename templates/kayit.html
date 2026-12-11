@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block icerik %}
+<div class="kart giris-kart">
+    <h2>Kayıt Ol</h2>
+    <p class="serif">Kendi plağını oluşturmaya başla.</p>
+
+    <form method="post">
+        <div class="iki-sutun">
+            <div>
+                <label>Ad</label>
+                <input type="text" name="ad" required>
+            </div>
+            <div>
+                <label>Soyad</label>
+                <input type="text" name="soyad" required>
+            </div>
+        </div>
+
+        <label>E-posta</label>
+        <input type="text" name="eposta" required>
+
+        <label>Şifre</label>
+        <input type="password" name="sifre" maxlength="15" required>
+
+        <div class="iki-sutun">
+            <div>
+                <label>Doğum tarihi</label>
+                <input type="date" name="dogumTarihi" required>
+            </div>
+            <div>
+                <label>Ülke</label>
+                <input type="text" name="ulke" value="Türkiye" required>
+            </div>
+        </div>
+
+        <button type="submit" class="dugme dugme-kiremit tam">Hesap Oluştur</button>
+    </form>
+
+    <p class="kucuk-yazi">Zaten hesabın var mı? <a href="/giris">Giriş yap</a></p>
+</div>
+{% endblock %}

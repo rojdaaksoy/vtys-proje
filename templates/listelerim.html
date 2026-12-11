@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block icerik %}
+<div class="sayfa-baslik">
+    <h1>Listelerim</h1>
+    <p class="serif">Kasetlerin burada.</p>
+</div>
+
+<form method="post" class="yeni-liste-form kart">
+    <input type="text" name="listeAdi" placeholder="Yeni liste adı..." required>
+    <label class="onay"><input type="checkbox" name="herkeseAcik" checked> Herkese açık</label>
+    <button type="submit" class="dugme dugme-kiremit">+ Liste Oluştur</button>
+</form>
+
+{% if listeler %}
+<div class="kasetler">
+    {% for l in listeler %}
+    <a href="/liste/{{ l[0] }}" class="kaset renk{{ loop.index0 % 4 }}">
+        <span class="oynat">▶</span>
+        {% if not l[4] %}<span class="gizli-isaret">🔒 Gizli</span>{% endif %}
+        <div class="kaset-pencere">
+            <span class="makara"></span>
+            <span class="bant"></span>
+            <span class="makara"></span>
+        </div>
+        <div class="kaset-etiket">
+            <span class="anton">{{ l[1] }}</span>
+            <small>{{ l[2] }} şarkı · {{ (l[3] / 60) | round | int }} dk</small>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="bos-durum">
+    <h3>Henüz listen yok</h3>
+    <p class="serif">Yukarıdan ilk listeni oluştur.</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,55 @@
+{# Bütün sayfalarda kullanılan şarkı satırı.
+   s = (sarkiId, sarkiAdi, albumAdi, sahneAdi, sureSaniye, dinlenmeSayisi, sanatciId) #}
+
+{% macro parca_basligi() %}
+<div class="parca parca-baslik">
+    <span>#</span><span></span><span>Şarkı</span><span>Albüm</span>
+    <span>Dinlenme</span><span></span><span>Süre</span><span></span>
+</div>
+{% endmacro %}
+
+{% macro sarki_satiri(s, sira, cikar_adresi=None) %}
+<div class="parca">
+    <span class="parca-sira">{{ sira }}</span>
+
+    <form method="post" action="/dinle/{{ s[0] }}">
+        <button class="parca-oynat" title="Dinle">▶</button>
+    </form>
+
+    <div class="parca-ad">
+        <b>{{ s[1] }}</b>
+        <a href="/sanatci/{{ s[6] }}">{{ s[3] }}</a>
+    </div>
+
+    <span class="parca-album">{{ s[2] }}</span>
+    <span class="parca-dinlenme">{{ s[5] | nokta }}</span>
+
+    <form method="post" action="/begen/{{ s[0] }}">
+        <button class="kalp {% if s[0] in begenilenler %}dolu{% endif %}" title="Beğen">♥</button>
+    </form>
+
+    <span class="parca-sure">{{ s[4] | sure }}</span>
+
+    {% if cikar_adresi %}
+        <form method="post" action="{{ cikar_adresi }}">
+            <button class="parca-kucuk" title="Listeden çıkar">✕</button>
+        </form>
+    {% elif benim_listelerim %}
+        <details class="ekle-menu">
+            <summary title="Listeye ekle">+</summary>
+            <div class="ekle-kutu">
+                <small>Listeye ekle</small>
+                {% for l in benim_listelerim %}
+                <form method="post" action="/listeye-ekle">
+                    <input type="hidden" name="listeId" value="{{ l[0] }}">
+                    <input type="hidden" name="sarkiId" value="{{ s[0] }}">
+                    <button>{{ l[1] }}</button>
+                </form>
+                {% endfor %}
+            </div>
+        </details>
+    {% else %}
+        <span></span>
+    {% endif %}
+</div>
+{% endmacro %}

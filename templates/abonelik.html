@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block icerik %}
+<div class="sayfa-baslik">
+    <h1>Abonelik</h1>
+    <p class="serif">Sana uygun planı seç, müziğe ara verme.</p>
+</div>
+
+<div class="paketler">
+    {% for p in paketler %}
+    <!-- p = (paketId, paketAdi, aylikUcret, reklamsiz, cevrimdisiIndirme) -->
+    <div class="paket renk{{ loop.index0 % 4 }} {% if p[0] == aktif_paket %}secili{% endif %}">
+        {% if p[0] == aktif_paket %}<span class="mevcut-plan">MEVCUT PLANIN</span>{% endif %}
+
+        <h3>{{ p[1] }}</h3>
+        <div class="fiyat">{{ p[2] | para }} ₺ <small>/ay</small></div>
+
+        <ul class="ozellikler">
+            <li>✓ Sınırsız şarkı dinleme</li>
+            <li>{% if p[3] %}✓{% else %}✗{% endif %} Reklamsız müzik</li>
+            <li>{% if p[4] %}✓{% else %}✗{% endif %} Çevrimdışı indirme</li>
+        </ul>
+
+        {% if p[0] != aktif_paket %}
+        <form method="post">
+            <input type="hidden" name="paketId" value="{{ p[0] }}">
+            {% if p[2] > 0 %}
+            <select name="odemeYontemi">
+                <option>Kredi Kartı</option>
+                <option>Banka Kartı</option>
+                <option>Havale</option>
+            </select>
+            {% endif %}
+            <button type="submit" class="dugme dugme-siyah">Bu plana geç</button>
+        </form>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+{% if session.kullaniciId %}
+<div class="bolum-baslik">
+    <h2>Abonelik Geçmişin</h2>
+    <span class="serif">— ödemeler ve planlar</span>
+</div>
+
+{% if gecmis %}
+<table class="tablo">
+    <tr><th>Paket</th><th>Başlangıç</th><th>Durum</th><th>Ödeme</th><th>Yöntem</th></tr>
+    {% for g in gecmis %}
+    <tr>
+        <td><b>{{ g[0] }}</b></td>
+        <td>{{ g[1].strftime('%d.%m.%Y') }}</td>
+        <td>
+            {% if g[2] %}<span class="etiket-rozet aktif">Aktif</span>
+            {% else %}<span class="etiket-rozet">Sona erdi</span>{% endif %}
+        </td>
+        <td>{% if g[3] %}{{ g[3] | para }} ₺{% else %}-{% endif %}</td>
+        <td>{{ g[4] or "-" }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<div class="bos-durum"><p class="serif">Henüz bir aboneliğin yok.</p></div>
+{% endif %}
+{% else %}
+<p class="kucuk-yazi">Abone olmak için <a href="/giris">giriş yap</a>.</p>
+{% endif %}
+{% endblock %}
