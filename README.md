@@ -27,8 +27,6 @@ Dinleyicilerin şarkı arayıp dinleyebildiği, beğenebildiği, çalma listesi 
 - 4 fonksiyon: `sanatciToplamDinlenme`, `sarkiAra`, `dinleyiciEkle`, `listeyeSarkiEkle`
 - 4 tetikleyici: `dinlemeEklendiginde`, `takipDegistiginde`, `abonelikEklenmedenOnce`, `kullaniciKayitKontrol`
 
-## Çalıştırma
-
-1. PostgreSQL'de `MuzikDB.sql` dosyasının ilk satırındaki `CREATE DATABASE` komutunu çalıştırın.
-2. Oluşan **MuzikDB** veritabanına bağlanıp dosyanın geri kalanını çalıştırın.
-3. Gerekli Python paketlerini yükleyin:
+## Hazırlayanlar
+- Rojda Aksoy B251210079
+- Şevval Gökçen B251210023
